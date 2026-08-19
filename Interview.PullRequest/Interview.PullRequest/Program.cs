@@ -1,12 +1,14 @@
 ﻿using System;
 
-namespace Interview.PullRequest
+namespace Interview.PullRequest;
+
+class Program
 {
-    class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hello World!");
-        }
+        IProductService service = new ProductService();
+        Product product = service.BuildProduct();
+        decimal price = service.CalculatePrice(product);
+        Console.WriteLine("This product's price is ${0}", price);
     }
 }
